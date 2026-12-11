@@ -10,10 +10,10 @@ All results below come from the R output of the analysis (`nnet::multinom`, `MAS
 
 | Variable | Description |
 |---|---|
-| `Comp` | Compactness (perimeter² / area). Larger = more compact shape |
-| `Circ` | Circularity. How close the shape is to a perfect circle |
-| `RR` | Radius ratio (largest radius / smallest radius) |
-| `Elong` | Elongation. How elongated the shape is |
+| `Comp` | Compactness: shows how compact the shape is (perimeter² / area). The larger the value, the more compact the shape |
+| `Circ` | Circularity: how close the shape is to a perfect circle |
+| `RR` | Radius ratio: the ratio of the shape's largest radius to its smallest radius |
+| `Elong` | Elongation: how elongated the shape is (buses and cars are more elongated) |
 | `class` | Vehicle type: `bus`, `opel`, `saab`, `van` (4 levels, nominal) |
 | `Circ_Level` | Circularity level: `Low` < `Medium` < `High` (ordinal) |
 | `is_van` | Binary indicator: 1 = van, 0 = bus / opel / saab |

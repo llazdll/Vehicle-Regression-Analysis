@@ -40,3 +40,23 @@ tv <- coef(summary(m2))[, "t value"]
 print(tv)
 print(abs(tv) > 1.96)                     
 print(exp(coef(m2)))  
+#=====glm model========
+m3   <- glm(is_van ~ Comp + Circ + Elong, data = train, family = binomial)
+print(summary(m3))
+prob <- predict(m3, newdata = test, type = "response")
+pred <- ifelse(prob >= 0.5, 1, 0)
+
+cm3 <- table(Actual = factor(test$is_van, levels = c(0, 1)),
+             Predicted = factor(pred,      levels = c(0, 1)))
+print(cm3)
+
+TN <- cm3["0", "0"]; FP <- cm3["0", "1"]
+FN <- cm3["1", "0"]; TP <- cm3["1", "1"]
+accuracy    <- (TP + TN) / sum(cm3)
+sensitivity <- TP / (TP + FN)
+specificity <- TN / (TN + FP)
+precision   <- TP / (TP + FP)
+f1          <- 2 * precision * sensitivity / (precision + sensitivity)
+print(round(c(Accuracy = accuracy, Sensitivity = sensitivity, Specificity = specificity,
+              Precision = precision, F1 = f1), 4))
+

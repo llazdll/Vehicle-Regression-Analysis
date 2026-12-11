@@ -33,3 +33,10 @@ pred1 <- predict(m1, newdata = test, type = "class")
 cm1   <- table(Actual = test$class, Predicted = pred1)
 cm1
 acc1  <- sum(diag(cm1)) / sum(cm1); acc1
+#=====polar model=======
+m2 <- polr(Circ_Level ~ Comp + Elong + RR, data = train, Hess = TRUE)
+summary(m2)
+tv <- coef(summary(m2))[, "t value"]
+print(tv)
+print(abs(tv) > 1.96)                     
+print(exp(coef(m2)))  
